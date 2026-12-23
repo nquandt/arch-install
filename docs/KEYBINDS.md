@@ -3,7 +3,7 @@
 **Super** = Windows / Command key (Hyprland mod).  
 **Leader** (Neovim) = **Space**.
 
-Configs can drift; this matches the repo as written. Hyprland extras may live in `hyprland.local.conf`.
+Configs can drift; this matches the repo as written. Hyprland extras may live in `hyprland.local.lua`.
 
 ---
 
@@ -62,7 +62,7 @@ Configs can drift; this matches the repo as written. Hyprland extras may live in
 | **Super+P** | Volume up |
 | **Super+2** | Mute |
 | **Super+U** | Screenshot region (hyprshot) |
-| **Super+L** | Screenshot full output |
+| **Super+Shift+U** | Screenshot full output |
 | **Super+Y** | Toggle screen record (wl-screenrec, if installed) |
 
 ### Other
@@ -71,7 +71,7 @@ Configs can drift; this matches the repo as written. Hyprland extras may live in
 |------|--------|
 | **Super+Shift+L** | Lock screen (swaylock) |
 | **Super+Shift+Z** | Keyboard layout script |
-| **Super+Shift+W** | Random wallpaper (swww) |
+| **Super+Shift+W** | Random wallpaper (awww) |
 | **Super+Shift+A** | Cycle theme (Catppuccin mocha→macchiato→frappe→latte) |
 
 ### wofi (launcher)

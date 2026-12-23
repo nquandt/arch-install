@@ -13,7 +13,7 @@ Ghostty is the default terminal (AUR). Hyprland opens it with **Super+Enter** (t
 
 ## Changing the terminal
 
-If you switch to **kitty** or **alacritty**, edit **`hypr/hyprland.conf`** and replace every **`ghostty`** in `exec` lines with your terminal’s command.
+If you switch to **kitty** or **alacritty**, edit **`hypr/hyprland.lua`** and replace every **`ghostty`** in `exec` lines with your terminal’s command.
 
 ## Docs
 

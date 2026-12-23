@@ -1,12 +1,12 @@
 # Wallpaper & Themes
 
-## Wallpaper (swww)
+## Wallpaper (awww)
 
-**Package:** `swww` (pacman)
+**Package:** `awww` (pacman) — formerly `swww`, renamed upstream/in Arch repos
 **Config:** `scripts/wallpaper-set` → `~/.config/scripts/wallpaper-set`
 **Wallpaper directory:** `~/Pictures/wallpapers/` (create and add your own images)
 
-`swww-daemon` starts automatically on Hyprland login. On each login it also restores the last set wallpaper (1 second delay to let the daemon init first).
+`awww-daemon` starts automatically on Hyprland login. On each login it also restores the last set wallpaper (1 second delay to let the daemon init first).
 
 ### Setting a wallpaper
 
@@ -23,7 +23,7 @@ This setup uses a **3440×1440 ultrawide (21:9)**. Search for wallpapers at that
 
 ### Transition
 
-Uses `swww img --transition-type grow` (grow from center, 1s, 60fps). Edit `scripts/wallpaper-set` to change transition type/speed.
+Uses `awww img --transition-type grow` (grow from center, 1s, 60fps). Edit `scripts/wallpaper-set` to change transition type/speed.
 
 ### State
 
@@ -47,7 +47,7 @@ theme latte       # switch to light mode
 | App | How |
 |-----|-----|
 | **Ghostty** | `theme =` line swapped; Ghostty auto-reloads config |
-| **Hyprland borders** | `hyprctl keyword` (live, instant) + persisted in `hyprland.conf` |
+| **Hyprland borders** | `hyprctl eval` (live, instant) + persisted in `hyprland.lua` |
 | **Dunst** | Colors sed'd in `dunstrc` + `SIGHUP` to reload |
 | **Wofi** | Colors sed'd in `style.css` (takes effect on next open) |
 | **Waybar** | Structural colors (bg/surface/text) sed'd + `SIGUSR2` to reload |

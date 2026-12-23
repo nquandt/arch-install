@@ -20,7 +20,7 @@
 
 ### Workspace strip shows boxes, wrong glyphs, or empty cells
 
-Waybar’s **hyprland/workspaces** module picks icons by workspace **name**, not ID. This repo sets **defaultName** 一…八 on workspaces **11–18** in **`hypr/hyprland.conf`** so names always match. **noto-fonts-cjk** (installed by **`install.sh`**) + **`#workspaces`** font fallback in **`style.css`** render those kanji; JetBrains Mono Nerd alone does not include them.
+Waybar’s **hyprland/workspaces** module picks icons by workspace **name**, not ID. This repo sets **defaultName** 一…八 on workspaces **11–18** in **`hypr/hyprland.lua`** so names always match. **noto-fonts-cjk** (installed by **`install.sh`**) + **`#workspaces`** font fallback in **`style.css`** render those kanji; JetBrains Mono Nerd alone does not include them.
 
 ### If Waybar fails to start
 

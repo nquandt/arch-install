@@ -1,12 +1,8 @@
-#!/bin/sh
-
-kb_variant=$(hyprctl getoption input:kb_variant -j | jq .str -r)
-echo $kb_variant
-
-if [[ $kb_variant != "alt-intl" ]]; then
-    echo foo
-    hyprctl keyword input:kb_variant alt-intl
+#!/usr/bin/env bash
+# Toggle the US layout between basic and alt-intl.
+if [[ $(hyprctl getoption input.kb_variant -j | jq -r .str) == "alt-intl" ]]; then
+  next=basic
 else
-    echo bar
-    hyprctl keyword input:kb_variant basic
-fi;
+  next=alt-intl
+fi
+hyprctl eval "hl.config({ input = { kb_variant = \"$next\" } })"

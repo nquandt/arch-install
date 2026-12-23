@@ -39,14 +39,14 @@ Edit **`/etc/systemd/zram-generator.conf`** (repo copy: **`system/zram-generator
 
 ## Hyprland (GPU / compositor)
 
-Default **`hypr/hyprland.conf`**:
+Default **`hypr/hyprland.lua`**:
 
 - **Blur off**, **shadows off**, **animations off** — big savings on iGPU.
 - **Rounding 6** — cheap corners only.
 
-Optional overrides go in **`hypr/hyprland.local.conf`** (sourced at end of main config).
+Optional overrides go in **`hypr/hyprland.local.lua`** (loaded at end of main config).
 
-Tweaks beyond **`--performance`**: edit **`hypr/hyprland.local.performance`** in the repo, then re-run **`bash install.sh --performance`** (or symlink that file to **`~/.config/hypr/hyprland.local.conf`**).
+Tweaks beyond **`--performance`**: edit **`hypr/performance.lua`** in the repo, then re-run **`bash install.sh --performance`** (or symlink that file to **`~/.config/hypr/hyprland.local.lua`**).
 
 ---
 

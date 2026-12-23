@@ -1,9 +1,9 @@
 # Hyprland
 
-**Config:** `hypr/hyprland.conf` + **`hyprland.local.conf`** (from **`hyprland.local.lowpower`** or **`.performance`**) → `~/.config/hypr/`
+**Config:** `hypr/hyprland.lua` → `~/.config/hypr/` (Hyprland 0.57+ only reads Lua; the old `hyprland.conf` is ignored)
 
-- **Default install:** minimal GPU use (base config + small **lowpower** local).
-- **`bash install.sh --performance`:** blur, shadows, animations via **`hyprland.local.performance`**. See **[system-optimization.md](system-optimization.md)**.
+- **Default install:** minimal GPU use (base config only).
+- **`bash install.sh --performance`:** blur, shadows, animations via **`performance.lua`**. See **[system-optimization.md](system-optimization.md)**.
 
 ## Workspaces
 
@@ -41,7 +41,7 @@
 | **Super+W / P** | Volume down / up (bar: **wob**) |
 | **Super+2** | Mute |
 | **Super+U** | Screenshot region (**hyprshot**) |
-| **Super+L** | Screenshot full output |
+| **Super+Shift+U** | Screenshot full output |
 | **Super+Y** | Toggle screen record (**wl-screenrec**, if installed) |
 
 ## Other

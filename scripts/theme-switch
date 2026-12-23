@@ -138,13 +138,11 @@ if [[ -f "$ghostty_cfg" ]]; then
 fi
 
 # ── Hyprland borders (live IPC + persist) ─────────────────────────────────────
-hyprctl keyword general:col.active_border   "$hypr_active"   2>/dev/null || true
-hyprctl keyword general:col.inactive_border "$hypr_inactive" 2>/dev/null || true
-hypr_conf="$HOME/.config/hypr/hyprland.conf"
+hyprctl eval "hl.config({ general = { col = { active_border = \"$hypr_active\", inactive_border = \"$hypr_inactive\" } } })" >/dev/null 2>&1 || true
+hypr_conf="$HOME/.config/hypr/hyprland.lua"
 if [[ -f "$hypr_conf" ]]; then
   real="$(real_path "$hypr_conf")"
-  sed -i "s|col\.active_border = .*|col.active_border = $hypr_active|"   "$real"
-  sed -i "s|col\.inactive_border = .*|col.inactive_border = $hypr_inactive|" "$real"
+  sed -i -E "s|^( *active_border *= ).*|\1\"$hypr_active\",|; s|^( *inactive_border *= ).*|\1\"$hypr_inactive\",|" "$real"
 fi
 
 # ── Dunst (structural + accent, then reload) ──────────────────────────────────

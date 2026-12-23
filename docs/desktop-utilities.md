@@ -16,7 +16,7 @@ Volume bar overlay. Hyprland pipes **pamixer** volume into **`/tmp/wobpipe`** on
 
 ## hyprshot
 
-**Super+U** — region screenshot. **Super+L** — full output. Files land where hyprshot defaults (often `~/Pictures`).
+**Super+U** — region screenshot. **Super+Shift+U** — full output. Files land where hyprshot defaults (often `~/Pictures`).
 
 ## imv
 
@@ -50,7 +50,7 @@ Launch from **wofi** or bind in Hyprland if you want. Default associations: set 
 - **wl-screenrec** — **Super+Y** screen recording (`hypr/record.sh`).
 - **Claude Code** — see **[claude-code.md](claude-code.md)**.
 
-## swww (wallpaper daemon)
+## awww (wallpaper daemon)
 
 Wayland wallpaper daemon. Starts automatically on Hyprland login. See **[wallpaper-and-themes.md](wallpaper-and-themes.md)** for full details.
 

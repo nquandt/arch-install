@@ -86,7 +86,7 @@ echo "→ core packages (Hyprland, audio, term, editors)"
 set +e
 for p in \
   hyprland waybar wofi sddm dunst pamixer wob pacman-contrib \
-  swww \
+  awww \
   wl-clipboard cliphist hyprshot \
   xdg-desktop-portal-hyprland xdg-utils \
   qt5-wayland qt6-wayland polkit-kde-agent \
@@ -95,7 +95,7 @@ for p in \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber \
   tmux zsh fzf starship ripgrep fd tree-sitter-cli gcc cmake make \
   swaylock slurp python eza bat mesa firefox imv thermald \
-  dotnet-sdk; do
+  dotnet-sdk aspnet-runtime; do
   pacman_install "$p" || warn "skip: $p"
 done
 if [[ $PROFILE_PERFORMANCE -eq 1 ]]; then
@@ -153,17 +153,16 @@ pacman_install nodejs 2>/dev/null && pacman_install npm 2>/dev/null || warn "ski
 
 echo ""
 echo "→ symlinks"
-link "$DOTFILES/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
+link "$DOTFILES/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 if [[ $PROFILE_PERFORMANCE -eq 1 ]]; then
-  link "$DOTFILES/hypr/hyprland.local.performance" "$HOME/.config/hypr/hyprland.local.conf"
+  link "$DOTFILES/hypr/performance.lua" "$HOME/.config/hypr/hyprland.local.lua"
   link "$DOTFILES/waybar/config.performance" "$HOME/.config/waybar/config"
   link "$DOTFILES/ghostty/config.performance" "$HOME/.config/ghostty/config"
 else
-  link "$DOTFILES/hypr/hyprland.local.lowpower" "$HOME/.config/hypr/hyprland.local.conf"
+  rm -f "$HOME/.config/hypr/hyprland.local.lua" # low-power is the default
   link "$DOTFILES/waybar/config" "$HOME/.config/waybar/config"
   link "$DOTFILES/ghostty/config" "$HOME/.config/ghostty/config"
 fi
-link "$DOTFILES/hypr/cleanup_after_start.sh" "$HOME/.config/hypr/cleanup_after_start.sh"
 link "$DOTFILES/hypr/record.sh" "$HOME/.config/hypr/record.sh"
 link "$DOTFILES/waybar/default-modules.json" "$HOME/.config/waybar/default-modules.json"
 link "$DOTFILES/waybar/style.css" "$HOME/.config/waybar/style.css"

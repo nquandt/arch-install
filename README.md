@@ -84,7 +84,7 @@ bash install.sh                        # low-power / iGPU (default)
 | **Firefox** | **Super+B** |
 | **Dunst** | Notifications |
 | **swaylock** | **Super+Shift+L** |
-| **hyprshot** | Screenshots (**Super+U** / **Super+L**) |
+| **hyprshot** | Screenshots (**Super+U** / **Super+Shift+U**) |
 | **imv** | Wayland image viewer (`imv path/to/image.png`) |
 | **cliphist** + **wl-clipboard** | Clipboard history daemon |
 | **mesa** (+ Intel Vulkan/VA-API when available) | Graphics stack |
@@ -133,7 +133,7 @@ bash install.sh                        # low-power / iGPU (default)
 | **Super+HJKL** | Focus windows |
 | **Super+3 / 4** | Fullscreen / float |
 | **Super+W P** | Volume; **Super+2** mute |
-| **Super+U L** | Screenshot region / output |
+| **Super+U / Super+Shift+U** | Screenshot region / output |
 | **Super+Shift+L** | Lock screen |
 
 Full tables: **[docs/hyprland.md](docs/hyprland.md)**.
