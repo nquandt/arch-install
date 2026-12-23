@@ -41,3 +41,6 @@ alias theme='sh ~/.config/scripts/theme-switch'
 
 # ── prompt (starship) ───────────────────────────────────────
 eval "$(starship init zsh)"
+
+# opencode
+export PATH=/home/nquandt/.opencode/bin:$PATH

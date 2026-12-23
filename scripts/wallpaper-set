@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set wallpaper via swww. Pass a path or pick random from ~/Pictures/wallpapers/
+# Set wallpaper via awww. Pass a path or pick random from ~/Pictures/wallpapers/
 # Usage: wallpaper-set [/path/to/image]
 WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
 STATE_FILE="$HOME/.config/current-wallpaper"
@@ -21,7 +21,7 @@ else
   wall="${walls[RANDOM % ${#walls[@]}]}"
 fi
 
-swww img "$wall" \
+awww img "$wall" \
   --transition-type grow \
   --transition-pos 0.5,0.5 \
   --transition-duration 1 \
