@@ -1,0 +1,11 @@
+/* Laptop profile: sizes only. Colors and layout come from style.css,
+   which install.sh links as style.base.css on laptops. */
+@import "style.base.css";
+
+.modules-left, .modules-center, .modules-right { font-size: 13px; }
+#mpd, #custom-mpd-song-scroll { font-size: 11px; }
+#workspaces button { min-width: 27px; font-size: 15px; }
+#workspaces button.active { min-width: 27px; }
+#custom-arch, #custom-artix { font-size: 20px; }
+#cava { font-size: 17px; }
+tooltip, #tray menu { font-size: 13px; }

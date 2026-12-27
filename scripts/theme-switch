@@ -157,6 +157,8 @@ apply_full "$wofi_css"
 # ── Waybar (structural only – animations cycle full palette on purpose) ────────
 waybar_css="$HOME/.config/waybar/style.css"
 apply_structural "$waybar_css"
+# laptops: style.css only holds sizes, the colors are in style.base.css
+apply_structural "$HOME/.config/waybar/style.base.css"
 pkill -SIGUSR2 waybar 2>/dev/null || true
 
 # ── Persist ───────────────────────────────────────────────────────────────────

@@ -169,12 +169,17 @@ fi
 if [[ $PROFILE_LAPTOP -eq 1 ]]; then
   link "$DOTFILES/hypr/laptop.lua" "$HOME/.config/hypr/hyprland.laptop.lua"
   link "$DOTFILES/waybar/config.laptop" "$HOME/.config/waybar/config"
+  link "$DOTFILES/waybar/style.css" "$HOME/.config/waybar/style.base.css"
+  link "$DOTFILES/waybar/style.laptop.css" "$HOME/.config/waybar/style.css"
+  link "$DOTFILES/ghostty/config.laptop" "$HOME/.config/ghostty/config.ghostty"
 else
-  rm -f "$HOME/.config/hypr/hyprland.laptop.lua"
+  rm -f "$HOME/.config/hypr/hyprland.laptop.lua" "$HOME/.config/waybar/style.base.css"
+  link "$DOTFILES/waybar/style.css" "$HOME/.config/waybar/style.css"
+  # drop the laptop link, keep your own overrides file
+  if [[ -L $HOME/.config/ghostty/config.ghostty ]]; then rm -f "$HOME/.config/ghostty/config.ghostty"; fi
 fi
 link "$DOTFILES/hypr/record.sh" "$HOME/.config/hypr/record.sh"
 link "$DOTFILES/waybar/default-modules.json" "$HOME/.config/waybar/default-modules.json"
-link "$DOTFILES/waybar/style.css" "$HOME/.config/waybar/style.css"
 mkdir -p "$HOME/.config/waybar/scripts"
 for f in "$DOTFILES/waybar/scripts/"*; do
   [[ -f $f ]] && link "$f" "$HOME/.config/waybar/scripts/$(basename "$f")"

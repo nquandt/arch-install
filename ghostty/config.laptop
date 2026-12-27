@@ -1,0 +1,3 @@
+# Laptop profile: loaded on top of ./config.
+# install.sh links this to ~/.config/ghostty/config.ghostty on laptops.
+font-size = 11

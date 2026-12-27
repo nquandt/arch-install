@@ -1,6 +1,8 @@
 -- Laptop profile: screen scaling, brightness/media keys, tray applets, lock before sleep.
 -- install.sh links this to ~/.config/hypr/hyprland.laptop.lua on machines with a battery.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Built-in screen: "auto" picks 1.5x on a 15.6" 1080p panel, which is too big.
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
 
 local run  = hl.dsp.exec_cmd
 local held = { locked = true, repeating = true }

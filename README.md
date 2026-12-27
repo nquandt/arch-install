@@ -115,7 +115,7 @@ bash install.sh                        # low-power / iGPU (default)
 | Topic | Notes |
 |-------|--------|
 | **Profiles** | Default = low-power. **`--performance`** = eye-candy + skip zram/earlyoom. **docs/system-optimization.md**. |
-| **Laptop** | Battery/backlight in Waybar, brightness and media keys, Bluetooth, lock before sleep: **`hypr/laptop.lua`**, **`waybar/config.laptop`**. |
+| **Laptop** | Battery/backlight in Waybar, brightness and media keys, Bluetooth, lock before sleep: **`hypr/laptop.lua`**, **`waybar/config.laptop`**. Smaller sizes: **`waybar/style.laptop.css`**, **`ghostty/config.laptop`**. |
 | **Toolchains** | `mise use -g python@3.13` adds a global; `mise use node@22` pins one for the current folder. |
 | **tmux prefix** | **Ctrl+Space** then **I** for TPM. If IME uses Ctrl+Space, switch IME hotkey or use `Ctrl+b` in tmux.conf. |
 | **zsh config** | Edit **`shell/zshrc`** in the repo (symlinked). Add secrets via **`~/.zshrc.local`** (see **docs/zsh-and-starship.md**). |
