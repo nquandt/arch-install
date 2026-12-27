@@ -84,7 +84,7 @@ bash install.sh                        # low-power / iGPU (default)
 |-------|------|
 | **Firefox** | **Super+B** |
 | **Dunst** | Notifications |
-| **swaylock** | **Super+Shift+L** |
+| **Lock screen** | **Super+Shift+L** |
 | **hyprshot** | Screenshots (**Super+U** / **Super+Shift+U**) |
 | **imv** | Wayland image viewer (`imv path/to/image.png`) |
 | **cliphist** + **wl-clipboard** | Clipboard history daemon |

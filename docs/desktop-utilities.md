@@ -29,9 +29,9 @@ imv ~/Pictures/*.png   # directory / glob
 
 Launch from **wofi** or bind in Hyprland if you want. Default associations: set **`imv`** as default for `image/png` etc. in **`~/.config/mimeapps.list`** or **nwg-look** / portal file picker as needed.
 
-## swaylock
+## Lock screen
 
-**Super+Shift+L** — lock screen (Catppuccin-colored solid lock). Requires **swaylock**.
+**Super+Shift+L** — **`scripts/lock`** runs **qylock** with the same theme as the login screen. If it is missing, crashes or cannot load the theme, **hyprlock** takes over (**`hypr/hyprlock.conf`**). Themes: see **[system-audio-gui.md](system-audio-gui.md)**.
 
 ## Firefox
 

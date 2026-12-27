@@ -6,6 +6,21 @@ Display manager — graphical login. **install.sh** enables **`sddm`**.
 
 At login, pick **Hyprland** from the session menu.
 
+**Theme:** [qylock](https://github.com/Darkkal44/qylock) (GPL-3.0) provides both the login and the lock screen, so they match. **`sddm/setup.sh`** downloads it at a pinned version, with only the theme in use. Default theme: **winter**.
+
+```bash
+echo field > ~/.config/qylock/theme     # any folder name under themes/ in the qylock repo
+bash ~/dotfiles/sddm/setup.sh           # apply to login and lock screen
+```
+
+**Your own themes** go in **`~/.config/qylock/themes/<name>/`** (`Main.qml`, `theme.conf`, `metadata.desktop`). Always preview before applying: if a theme does not load, SDDM shows its own plain login and the lock screen switches to hyprlock.
+
+```bash
+sddm-greeter-qt6 --test-mode --theme ~/.config/qylock/themes/<name>
+```
+
+**Stuck on the lock screen?** **Ctrl+Alt+F3**, log in, **`pkill quickshell`**, then **Ctrl+Alt+F1** (or F2): hyprlock takes over and accepts your password.
+
 ## PipeWire
 
 Audio stack: **pipewire**, **wireplumber**, PulseAudio/JACK compatibility.

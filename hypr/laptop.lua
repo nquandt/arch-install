@@ -19,6 +19,7 @@ hl.bind("XF86AudioPrev",         run("playerctl previous"), { locked = true })
 hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
-    -- lock before the lid-close suspend
-    hl.exec_cmd([[swayidle -w before-sleep "swaylock -f -c 1e1e2e"]])
+    -- lock before the lid-close suspend; the lock stays in the foreground, so background it
+    -- and give it time to cover the screen
+    hl.exec_cmd([[swayidle -w before-sleep "sh ~/.config/scripts/lock & sleep 2"]])
 end)

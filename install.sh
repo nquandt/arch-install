@@ -104,7 +104,7 @@ for p in \
   gnome-themes-extra gtk4 nwg-look papirus-icon-theme \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber \
   tmux zsh fzf starship ripgrep fd tree-sitter-cli gcc cmake make \
-  swaylock slurp python eza bat mesa firefox imv thermald mise libatomic; do
+  hyprlock quickshell qt6-5compat qt6-svg qt6-multimedia-ffmpeg slurp python eza bat mesa firefox imv thermald mise libatomic; do
   pacman_install "$p" || warn "skip: $p"
 done
 if [[ $PROFILE_PERFORMANCE -eq 1 ]]; then
@@ -178,6 +178,7 @@ else
   # drop the laptop link, keep your own overrides file
   if [[ -L $HOME/.config/ghostty/config.ghostty ]]; then rm -f "$HOME/.config/ghostty/config.ghostty"; fi
 fi
+link "$DOTFILES/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
 link "$DOTFILES/hypr/record.sh" "$HOME/.config/hypr/record.sh"
 link "$DOTFILES/waybar/default-modules.json" "$HOME/.config/waybar/default-modules.json"
 mkdir -p "$HOME/.config/waybar/scripts"
@@ -194,6 +195,10 @@ link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"
 link "$DOTFILES/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/shell/zshrc" "$HOME/.zshrc"
 link "$DOTFILES/shell/zprofile" "$HOME/.zprofile"
+
+echo ""
+echo "→ login and lock screen (sddm/setup.sh)"
+bash "$DOTFILES/sddm/setup.sh" || warn "login theme not set up — SDDM keeps its current theme; the lock key uses hyprlock"
 
 echo ""
 echo "→ mise toolchains (mise/config.toml)"

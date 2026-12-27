@@ -12,7 +12,7 @@
 
 ```bash
 wall              # random image from ~/Pictures/wallpapers/
-wall ~/Pictures/wallpapers/anime-desk.jpg   # specific file
+wall ~/Pictures/wallpapers/example.jpg   # specific file
 ```
 
 Supports **jpg, jpeg, png, gif, webp**. Subdirectories are searched one level deep.

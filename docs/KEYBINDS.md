@@ -69,7 +69,7 @@ Configs can drift; this matches the repo as written. Hyprland extras may live in
 
 | Keys | Action |
 |------|--------|
-| **Super+Shift+L** | Lock screen (swaylock) |
+| **Super+Shift+L** | Lock screen (same theme as the login) |
 | **Super+Shift+Z** | Keyboard layout script |
 | **Super+Shift+W** | Random wallpaper (awww) |
 | **Super+Shift+A** | Cycle theme (Catppuccin mocha→macchiato→frappe→latte) |

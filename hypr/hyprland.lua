@@ -47,6 +47,7 @@ hl.config({
     binds      = { scroll_event_delay = 0, allow_workspace_cycles = true },
     misc = {
         disable_hyprland_logo        = true,
+        allow_session_lock_restore   = true, -- lets hyprlock take over if the lock screen crashes
         animate_manual_resizes       = false,
         animate_mouse_windowdragging = false,
     },
