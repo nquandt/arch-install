@@ -23,9 +23,15 @@ path=(
   ~/.local/bin
   ~/.cargo/bin
   ~/.npm-global/bin
-  ~/.dotnet/tools
   "${path[@]}"
 )
+
+# ── toolchains (mise): globals in ~/.config/mise/config.toml, per-folder in mise.toml ──
+if (( ${+commands[mise]} )); then
+  eval "$(mise activate zsh)"
+else
+  path=(~/.dotnet/tools $path) # until mise is installed
+fi
 
 # ── aliases ─────────────────────────────────────────────────
 if (( ${+commands[eza]} )); then
@@ -44,3 +50,7 @@ eval "$(starship init zsh)"
 
 # opencode
 export PATH=/home/nquandt/.opencode/bin:$PATH
+
+# Run a command, show its output, and copy the command + output to the clipboard
+# usage: cmdcpy 'some command | with pipes'
+cmdcpy() { { print -r -- "\$ $*"; eval "$*" 2>&1; } | tee >(wl-copy); }

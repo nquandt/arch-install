@@ -1,4 +1,5 @@
 # Login shell — runs before .zshrc
 # Ensure XDG / Wayland apps see a consistent environment
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-export PATH="$HOME/.dotnet/tools:$PATH"
+# mise shims, so apps started outside an interactive shell find node, dotnet, etc.
+export PATH="$HOME/.local/share/mise/shims:$PATH"

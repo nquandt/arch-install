@@ -14,7 +14,7 @@
 - Large shared **history** (`~/.histfile`)
 - **Completion** (`compinit`)
 - **`EDITOR=nvim`**
-- **PATH:** `~/.local/bin`, `~/.cargo/bin`, `~/.npm-global/bin`, `~/.dotnet/tools`
+- **PATH:** `~/.local/bin`, `~/.cargo/bin`, `~/.npm-global/bin`, plus **mise** tools (`mise/config.toml`)
 - **Aliases** for **eza** / **bat** when installed, plus **`wall`** (wallpaper-set) and **`theme`** (theme-switch)
 - **Starship** prompt last (so it picks up env)
 

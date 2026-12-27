@@ -144,10 +144,14 @@ hl.bind("SUPER + Y", exec("sh ~/.config/hypr/record.sh"))
 -- Your old config also had SUPER + L take a screenshot, clashing with "focus right".
 hl.bind("SUPER + SHIFT + U", exec("hyprshot -m output"))
 
--- Optional overrides (install.sh --performance links performance.lua here) --
-local override = os.getenv("HOME") .. "/.config/hypr/hyprland.local.lua"
-local f = io.open(override)
-if f then
-    f:close()
-    dofile(override)
+-- Optional extras, each loaded only if present:
+--   hyprland.laptop.lua  laptop.lua, linked by install.sh on laptops
+--   hyprland.local.lua   performance.lua (install.sh --performance) or your own overrides
+for _, name in ipairs({ "hyprland.laptop.lua", "hyprland.local.lua" }) do
+    local path = os.getenv("HOME") .. "/.config/hypr/" .. name
+    local f = io.open(path)
+    if f then
+        f:close()
+        dofile(path)
+    end
 end

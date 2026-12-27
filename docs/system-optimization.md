@@ -8,6 +8,8 @@
 | **`bash install.sh --performance`** | **Faster GPU / more RAM**: blur + shadows + animations, **cava** on Waybar, translucent Ghostty; **no** zram sysctl earlyoom; **earlyoom** is disabled if it was on. |
 | **`PROFILE_PERFORMANCE=1 bash install.sh`** | Same as **`--performance`**. |
 
+On a machine with a battery, both profiles also get the laptop extras (**`hypr/laptop.lua`**, **`waybar/config.laptop`**). Force with **`--laptop`**, skip with **`--no-laptop`**.
+
 Combine flags: **`bash install.sh --performance --claude-code`**.
 
 To **switch** a machine from performance → low-power, run **`bash install.sh`** again without **`--performance`** (re-applies sysctl/zram/earlyoom and low-power symlinks).

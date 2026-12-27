@@ -1,20 +1,30 @@
 #!/usr/bin/env bash
 # One-shot desktop + dev environment after minimal Arch (see arch-install.md).
-# Usage: bash install.sh [--performance] [--claude-code]
+# Usage: bash install.sh [--performance] [--laptop|--no-laptop] [--claude-code]
+# Safe to re-run.
 set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 INSTALL_CLAUDE_CODE="${INSTALL_CLAUDE_CODE:-0}"
 PROFILE_PERFORMANCE="${PROFILE_PERFORMANCE:-0}"
+# Laptop extras switch on by themselves when there is a battery
+if [[ -z ${PROFILE_LAPTOP:-} ]]; then
+  PROFILE_LAPTOP=0
+  if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then PROFILE_LAPTOP=1; fi
+fi
 for arg in "$@"; do
   case "$arg" in
     --claude-code) INSTALL_CLAUDE_CODE=1 ;;
     --performance|--powerful) PROFILE_PERFORMANCE=1 ;;
+    --laptop) PROFILE_LAPTOP=1 ;;
+    --no-laptop) PROFILE_LAPTOP=0 ;;
     -h|--help)
       echo "Usage: bash install.sh [options]"
       echo "  (default)       low-power / iGPU: minimal compositing, zram, sysctl, earlyoom"
       echo "  --performance   stronger machine: Hyprland blur+animations, Waybar cava,"
       echo "                  translucent Ghostty; skips zram sysctl earlyoom"
+      echo "  --laptop        battery/backlight in Waybar, brightness and media keys, Bluetooth,"
+      echo "                  lock before sleep (automatic with a battery; --no-laptop to skip)"
       echo "  --claude-code   Anthropic Claude Code CLI"
       echo "  PROFILE_PERFORMANCE=1 bash install.sh   same as --performance"
       exit 0
@@ -71,7 +81,7 @@ link() {
 }
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Arch dotfiles installer  ($([[ $PROFILE_PERFORMANCE -eq 1 ]] && echo performance || echo low-power))"
+echo "  Arch dotfiles installer  ($([[ $PROFILE_PERFORMANCE -eq 1 ]] && echo performance || echo low-power)$([[ $PROFILE_LAPTOP -eq 1 ]] && echo " + laptop" || true))"
 echo "  $DOTFILES"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
@@ -94,14 +104,19 @@ for p in \
   gnome-themes-extra gtk4 nwg-look papirus-icon-theme \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber \
   tmux zsh fzf starship ripgrep fd tree-sitter-cli gcc cmake make \
-  swaylock slurp python eza bat mesa firefox imv thermald \
-  dotnet-sdk aspnet-runtime; do
+  swaylock slurp python eza bat mesa firefox imv thermald mise libatomic; do
   pacman_install "$p" || warn "skip: $p"
 done
 if [[ $PROFILE_PERFORMANCE -eq 1 ]]; then
   pacman_install cava || warn "skip: cava"
 else
   for p in zram-generator earlyoom; do
+    pacman_install "$p" || warn "skip: $p"
+  done
+fi
+if [[ $PROFILE_LAPTOP -eq 1 ]]; then
+  for p in brightnessctl playerctl swayidle network-manager-applet \
+    bluez bluez-utils blueman power-profiles-daemon; do
     pacman_install "$p" || warn "skip: $p"
   done
 fi
@@ -125,20 +140,6 @@ else
   ok "DOTNET_CLI_TELEMETRY_OPTOUT=1 → /etc/environment"
 fi
 
-echo ""
-echo "→ dotnet global tools (csharp-ls, csharpier)"
-export DOTNET_CLI_TELEMETRY_OPTOUT=1
-if has csharp-ls; then
-  ok "csharp-ls"
-else
-  dotnet tool install --global csharp-ls 2>/dev/null && ok "csharp-ls" || warn "csharp-ls install failed"
-fi
-if has csharpier; then
-  ok "csharpier"
-else
-  dotnet tool install --global csharpier 2>/dev/null && ok "csharpier" || warn "csharpier install failed"
-fi
-
 if pacman -Qi tmux-plugin-manager &>/dev/null; then
   ok "tmux-plugin-manager"
 else
@@ -148,20 +149,28 @@ else
 fi
 
 echo ""
-echo "→ optional (nvim markdown preview)"
-pacman_install nodejs 2>/dev/null && pacman_install npm 2>/dev/null || warn "skip nodejs/npm"
-
-echo ""
 echo "→ symlinks"
 link "$DOTFILES/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
+LOCAL_LUA="$HOME/.config/hypr/hyprland.local.lua"
+# Older USB installs put a copy of the laptop settings here; laptop.lua replaces it
+if [[ -f $LOCAL_LUA && ! -L $LOCAL_LUA ]] && grep -q "Created by the USB installer" "$LOCAL_LUA"; then
+  mv "$LOCAL_LUA" "$LOCAL_LUA.bak"; ok "old laptop settings → $LOCAL_LUA.bak"
+fi
 if [[ $PROFILE_PERFORMANCE -eq 1 ]]; then
-  link "$DOTFILES/hypr/performance.lua" "$HOME/.config/hypr/hyprland.local.lua"
+  link "$DOTFILES/hypr/performance.lua" "$LOCAL_LUA"
   link "$DOTFILES/waybar/config.performance" "$HOME/.config/waybar/config"
   link "$DOTFILES/ghostty/config.performance" "$HOME/.config/ghostty/config"
 else
-  rm -f "$HOME/.config/hypr/hyprland.local.lua" # low-power is the default
+  # low-power is the default: drop the performance link, keep your own overrides file
+  if [[ -L $LOCAL_LUA ]]; then rm -f "$LOCAL_LUA"; fi
   link "$DOTFILES/waybar/config" "$HOME/.config/waybar/config"
   link "$DOTFILES/ghostty/config" "$HOME/.config/ghostty/config"
+fi
+if [[ $PROFILE_LAPTOP -eq 1 ]]; then
+  link "$DOTFILES/hypr/laptop.lua" "$HOME/.config/hypr/hyprland.laptop.lua"
+  link "$DOTFILES/waybar/config.laptop" "$HOME/.config/waybar/config"
+else
+  rm -f "$HOME/.config/hypr/hyprland.laptop.lua"
 fi
 link "$DOTFILES/hypr/record.sh" "$HOME/.config/hypr/record.sh"
 link "$DOTFILES/waybar/default-modules.json" "$HOME/.config/waybar/default-modules.json"
@@ -176,9 +185,20 @@ link "$DOTFILES/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 link "$DOTFILES/dunst/dunstrc" "$HOME/.config/dunst/dunstrc"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/scripts" "$HOME/.config/scripts"
+link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"
 link "$DOTFILES/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/shell/zshrc" "$HOME/.zshrc"
 link "$DOTFILES/shell/zprofile" "$HOME/.zprofile"
+
+echo ""
+echo "→ mise toolchains (mise/config.toml)"
+if has mise; then
+  # Run from $HOME so only the global config applies. Safe to re-run.
+  if ( cd "$HOME" && DOTNET_CLI_TELEMETRY_OPTOUT=1 mise install --yes ); then ok "mise install"
+  else warn "some mise tools failed — run: mise install"; fi
+else
+  warn "mise missing — run: sudo pacman -S mise && mise install"
+fi
 
 echo ""
 echo "→ default shell → zsh"
@@ -217,7 +237,12 @@ sudo systemctl daemon-reload 2>/dev/null || true
 sudo systemctl enable --now NetworkManager 2>/dev/null || true
 systemctl is-enabled sddm &>/dev/null || sudo systemctl enable sddm
 systemctl --user enable --now pipewire pipewire-pulse wireplumber 2>/dev/null || \
-  systemctl --user enable pipewire pipewire-pulse wireplumber
+  systemctl --user enable pipewire pipewire-pulse wireplumber 2>/dev/null || \
+  warn "no login session — after logging in: systemctl --user enable --now pipewire pipewire-pulse wireplumber"
+if [[ $PROFILE_LAPTOP -eq 1 ]]; then
+  sudo systemctl enable --now bluetooth power-profiles-daemon 2>/dev/null && ok "bluetooth, power profiles" || \
+    warn "bluetooth / power-profiles-daemon"
+fi
 
 if [[ "$INSTALL_CLAUDE_CODE" == "1" ]]; then
   echo ""

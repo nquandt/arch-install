@@ -11,10 +11,11 @@ Wayland desktop for **development** on **low-power / iGPU** machines (ITX, low-T
 3. Clone this repo and run:
 
 ```bash
-git clone https://github.com/YOU/arch-install.git && cd arch-install
+git clone https://github.com/nquandt/arch-install.git ~/dotfiles && cd ~/dotfiles
 bash install.sh                        # low-power / iGPU (default)
 # bash install.sh --performance        # stronger PC: blur, animations, cava
 # bash install.sh --performance --claude-code
+# laptop extras turn on by themselves when there is a battery (--no-laptop to skip)
 ```
 
 4. **Log out and back in** (or reboot) so **zsh** is your login shell.
@@ -58,7 +59,7 @@ bash install.sh                        # low-power / iGPU (default)
 | **git**, **gcc**, **cmake**, **make**, **python** | Build & version control |
 | **ripgrep**, **fd** | Search / find |
 | **eza**, **bat** | `ls` / cat-style viewing (used from zsh aliases) |
-| **nodejs/npm** | Optional; Neovim markdown preview plugin |
+| **mise** | Node, .NET and other toolchains: globals in `mise/config.toml`, per-project in `mise.toml` |
 
 ### Audio & media
 
@@ -114,6 +115,8 @@ bash install.sh                        # low-power / iGPU (default)
 | Topic | Notes |
 |-------|--------|
 | **Profiles** | Default = low-power. **`--performance`** = eye-candy + skip zram/earlyoom. **docs/system-optimization.md**. |
+| **Laptop** | Battery/backlight in Waybar, brightness and media keys, Bluetooth, lock before sleep: **`hypr/laptop.lua`**, **`waybar/config.laptop`**. |
+| **Toolchains** | `mise use -g python@3.13` adds a global; `mise use node@22` pins one for the current folder. |
 | **tmux prefix** | **Ctrl+Space** then **I** for TPM. If IME uses Ctrl+Space, switch IME hotkey or use `Ctrl+b` in tmux.conf. |
 | **zsh config** | Edit **`shell/zshrc`** in the repo (symlinked). Add secrets via **`~/.zshrc.local`** (see **docs/zsh-and-starship.md**). |
 | **Neovim first run** | Wait for Lazy; run **`:Mason`** for language servers. |

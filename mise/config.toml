@@ -1,0 +1,7 @@
+# Global toolchains. Add one:   mise use -g python@3.13
+# Per project (writes mise.toml in that folder):   mise use node@22
+[tools]
+node = "lts"
+dotnet = "latest"
+"dotnet:csharp-ls" = "latest"  # nvim C# language server
+"dotnet:csharpier" = "latest"  # nvim C# formatter
